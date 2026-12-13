@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-13
+
+### Changed
+- AI-GOVERNANCE.md revised to version 2.0. The changes are listed at the end of the document.
+
+### Added
+- versions/AI-GOVERNANCE-v1.0.md preserves the May 2026 text unchanged.
+
 ## [1.0.0] - 2026-05-02
 
 ### Added
