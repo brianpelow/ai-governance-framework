@@ -72,3 +72,7 @@ This document is the third in a trilogy on engineering leadership in regulated i
 ## License
 
 Creative Commons Attribution 4.0 International
+
+## Versions
+
+Current version: 2.0 (December 2026). Version 1.0 (May 2026) is preserved unchanged at [versions/AI-GOVERNANCE-v1.0.md](./versions/AI-GOVERNANCE-v1.0.md).

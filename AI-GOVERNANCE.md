@@ -1,137 +1,174 @@
 # AI Governance in Regulated Industries: The Replay Imperative
 
-**Brian Pelow · May 2026**
+**Brian Pelow &middot; Version 2.0 &middot; December 2026**
+
+*Version 1.0 (May 2026) is preserved unchanged at [versions/AI-GOVERNANCE-v1.0.md](./versions/AI-GOVERNANCE-v1.0.md). The changes in this version are listed at the end. Companion documents: [FIELD-NOTES.md](./FIELD-NOTES.md) and [UNSOLVED.md](./UNSOLVED.md).*
 
 ---
 
-## The Question Nobody Wants to Answer
+## Two Questions Decide Whether AI Can Be Defended
 
-When an AI system in a regulated institution makes a consequential wrong decision — a credit denial that was discriminatory, a fraud signal that was missed, a compliance check that passed when it should have failed — there is one question that every examiner, every plaintiff's attorney, every board member, and every acquirer's due diligence team will ask.
+When an AI system in a regulated institution makes a consequential wrong decision, such as a discriminatory credit denial, a missed fraud signal or a compliance check that passed when it should have failed, every examiner, plaintiff's attorney, board member and acquirer's diligence team will ask the same thing.
 
 *Show me exactly what happened.*
 
-Not approximately. Not a summary. Not a reconstruction from logs assembled after the fact. Show me what the system knew, what it was asked, what model made the decision, what parameters governed it, and what output it produced. Show me this for the specific decision in question, at the specific moment it was made, with complete fidelity.
+The answer has to be specific to that decision at that moment: what the system knew, what it was asked, which model decided, under what parameters, and what it produced. A summary or a reconstruction from logs gathered afterward will not satisfy any of them.
 
-The organization that can answer this question survives what comes next. The organization that cannot is in an existential crisis regardless of whether the underlying decision was actually wrong.
+Since agents began acting on their own, a second question has joined the first.
 
-This is the replay imperative. It is not a best practice. It is not a regulatory preference. It is the foundational requirement that determines whether a regulated institution can operate AI systems at all — and most organizations building AI today are not meeting it.
+*Show me who allowed it to happen.*
 
----
+When an agent changes a configuration, moves money or deploys a model, the record must show under whose authority it acted, and that authority must be something the institution can verify. An identity the agent asserted about itself does not count.
 
-## The Existential Stakes
-
-Before describing what replay requires, it is worth being explicit about what the absence of it costs — because the cost is not a fine or a process improvement. It is the loss of the organization's ability to operate.
-
-The regulated institution that deploys AI systems without replay capability is not making a governance trade-off. It is accumulating an existential liability that will be called due at a moment of the regulator's, the plaintiff's, the board's, or the acquirer's choosing — not the institution's.
-
-The institutions that understand this are building replay capability as a prerequisite for AI deployment, not as a remediation after the fact. They are treating the decision record layer as a first-class infrastructure investment alongside the model itself. They are registering models, capturing context, verifying replay, and conducting drills before anyone asks them to. And they are building a governance advantage that competitors without replay capability cannot match quickly — because in a regulatory examination where both organizations are examined simultaneously, the one with complete decision records demonstrates a control environment that the other cannot. That disparity becomes a supervisory finding, a competitive differentiator, and eventually a market structure outcome.
-
-The institutions that do not understand this are deploying AI systems that are, in governance terms, invisible — systems that produce decisions that cannot be examined, reconstructed, or defended. In a regulated environment, invisible is not neutral. Invisible is dangerous. Invisible is the organization that discovers, at the worst possible moment, that it cannot answer the one question that determines whether it stays in business.
-
-*Show me exactly what happened.*
-
-If you cannot answer that question, you are not governing AI. You are hoping nothing goes wrong. In regulated industries, hope is not a governance strategy.
+An institution that can answer both questions can defend its AI. One that cannot is exposed whether or not the underlying decision was wrong. That is the replay imperative, and it is the foundational requirement for running AI in a regulated institution at all.
 
 ---
 
-## What Replay Actually Means
+## Replay Decides Whether an Institution Can Operate AI
 
-The word "explainability" has been used so loosely in AI governance discussions that it has lost its meaning. Feature importance scores, SHAP values, attention weights — these are useful for model development, but they are not replay. They describe how a model works in general. They do not reconstruct what a specific model did in a specific moment for a specific input.
+An institution that deploys consequential AI without replay is accumulating a liability that will come due at a moment chosen by a regulator, a plaintiff, a board or an acquirer.
 
-Replay, as defined here, means the ability to reconstruct any AI decision with four components:
-
-**The input state.** Every piece of data the model received at the moment of inference — the prompt, the context, the retrieved documents, the user history, the real-time signals. Not a summary. The exact input, preserved in full.
-
-**The model identity.** The exact model version that produced the output — not just the model family or the provider, but the specific checkpoint, the specific fine-tuning run, the specific quantization. Model providers update models continuously. A model called by the same name today is not the same model that carried that name six months ago. If you cannot identify the exact model that made the decision, you cannot replay it.
-
-**The inference parameters.** Temperature, top-p, top-k, system prompt, retrieval configuration, tool definitions — every parameter that governed the inference. A different temperature setting on the same model with the same input can produce a materially different output. These parameters are part of the decision.
-
-**The output record.** The complete output the model produced — not the downstream processed version, not what was shown to the user after filtering, but the raw model output. If the system filtered, transformed, or acted on the model output, that chain of processing must also be captured.
-
-With these four components, any decision can be reconstructed to the standard that a regulator, a plaintiff's attorney, a board, or an acquirer will accept. Without all four, reconstruction is incomplete — and incomplete reconstruction in a regulatory examination or litigation context is treated the same as no reconstruction at all.
+Institutions that understand this build replay before they deploy, and in an examination they demonstrate a control environment their peers cannot. That gap becomes a supervisory finding, then a competitive difference, then a difference in what each institution is allowed to do. Institutions that do not build it run systems whose decisions cannot be examined or defended, an exposure that surfaces at the worst possible time.
 
 ---
 
-## The Four Actors Who Will Demand It
+## Replay Means Reconstruction
 
-Understanding why replay is existential requires understanding who will ask for it, in what context, and what happens when you cannot produce it.
+"Explainability" has been used so loosely that it has lost precision. Feature importance, SHAP values and attention maps describe how a model behaves in general. Replay reconstructs what a specific system did for a specific input at a specific moment.
 
-**The regulator.** An OCC examiner, an FRB supervisory team, an FCA reviewer, or an ECB examiner conducting a supervisory examination will ask for the complete decision record for a sample of consequential AI decisions. This is current supervisory practice for model risk management examinations under SR 11-7 and its equivalents. The organization that cannot produce a complete decision record has a model risk management control failure. That failure becomes a matter of supervisory record. It may become a consent order. It may result in restrictions on AI deployment until the control is remediated. The regulatory cost of a replay failure is not a fine — it is the loss of operational freedom to deploy AI at all.
+**Replay means reconstruction.** For most production configurations, bit-identical reproduction is impossible. Sampling at any temperature above zero is stochastic, and even at zero, floating-point order varies with batch composition and hardware. Replay therefore means a complete, verifiable record of what the system was given, how it was configured and what it returned. I was imprecise about this in version 1.0, and an institution should state the definition before an examination, never during one.
 
-**The plaintiff's attorney.** An adverse AI decision — a credit denial, an insurance claim rejection, a fraud flag that freezes an account — is increasingly the subject of litigation. The plaintiff's attorney will seek discovery of the complete decision record for the adverse decision affecting their client. If that record does not exist, or cannot be produced in complete and unaltered form, the legal doctrine of spoliation applies: the court may instruct the jury to infer that the missing evidence would have been unfavorable to the institution. In a class action context, a spoliation finding is potentially catastrophic. The plaintiff does not need to prove the AI was wrong. They need to show you cannot prove it was right.
+A decision is reconstructable when the record holds four components:
 
-**The board.** After a significant AI-related loss event — a model that missed a fraud pattern, a compliance check that approved a series of violations, a credit model that produced systematically biased decisions — the board will conduct an internal investigation. If the engineering organization cannot produce the complete decision record for the relevant decisions, the investigation cannot be completed. The board cannot determine what went wrong, who is accountable, or what remediation is required. In this scenario the CTO who cannot produce the replay record is accountable for the failure to maintain it. The consequence is not a process improvement. It is personal accountability for the failure to govern the AI systems under their stewardship.
+**The input state.** Everything the model received at inference: the prompt, the context, the retrieved documents, the user history and any real-time signals, preserved in full.
 
-**The acquirer.** M&A due diligence in regulated financial services and manufacturing now includes AI system review as a standard workstream. An acquirer's technical and legal team will ask for complete governance documentation for every AI system in production — including the decision record architecture, the replay capability, and a sample of historical decision records. The organization that cannot demonstrate replay capability is presenting an acquirer with an unknown liability: every AI decision made without a complete record is a potential regulatory finding, a potential litigation exposure, and a potential operational failure that the acquirer cannot quantify. Unknown liabilities become deal-breaking discounts or deal-breaking conditions. The organization without replay capability is not just operationally exposed — it is financially exposed at its most important liquidity event.
+**The model identity.** The exact model version, checkpoint, fine-tuning run and quantization. When requests are routed across several models, this is the model that actually answered, as reported by the provider, not the one requested. Providers update and retire models on their own schedule, and a model name is not an identity.
 
----
+**The inference parameters.** Temperature, sampling settings, system prompt, retrieval configuration and tool definitions. These are part of the decision.
 
-## Why Most Organizations Are Not Ready
+**The output record.** The complete raw output before any filtering or transformation, plus the chain of processing applied to it afterward.
 
-The gap between what regulated institutions are building and what replay requires is wider than most technology leaders recognize, for three reasons.
+**For agents, the trajectory is the unit of record.** An agent that takes thirty steps and calls six tools has made one decision in thirty parts. The record holds every prompt, tool call, tool response and intermediate output in sequence, with timestamps.
 
-**Logging is not replay.** Most AI systems in production today generate logs. These logs typically capture the final output, the user identifier, the timestamp, and perhaps a request identifier. They do not capture the complete input state, the exact model version, the inference parameters, or the raw model output before downstream processing. Logs that capture what the system produced but not what it was given and how it was configured are insufficient for replay. They are a record of outcomes, not a record of decisions.
-
-**Model versioning is not practiced.** Model providers update models continuously, often without changing the model name or providing explicit versioning at the API level. Fine-tuned models are updated, retrained, and replaced on development timelines that frequently outpace governance processes. The organization that deployed a model six months ago and has not maintained an explicit record of which model version was in production at which time cannot reconstruct the model identity component of any historical decision. This is not a hypothetical gap — it is the current state of most enterprise AI deployments.
-
-**The context window is ephemeral.** Retrieval-augmented generation systems construct context windows at inference time from document stores, databases, and real-time signals. That context — the specific documents retrieved, the specific data pulled, the specific signals incorporated — is typically not preserved after the inference is complete. Reconstructing the input state for an RAG decision made six months ago, in a system where the document store has been updated since then, is not possible without explicit capture at inference time. The ephemeral nature of the context window is the most common and most consequential replay gap in production AI systems today.
+**For consequential actions, the record also binds the authority.** The record names the agent that acted, the human under whose authority it acted, and the grant that authorized it, in a form the institution verified at the time and did not take from the agent. The mechanism for binding delegated authority is still open work. The requirement that the record answer the second question is settled.
 
 ---
 
-## The Governance Architecture
+## Four Actors Will Ask, and the Regulatory Retreat Changes Only One
 
-Building replay capability into an AI system is not an afterthought — it is an architectural decision that must be made before the system is deployed. Retrofitting replay into a production AI system is significantly more expensive and disruptive than building it correctly from the start.
+**The regulator.** In April 2026 the Federal Reserve, OCC and FDIC replaced SR 11-7 with SR 26-2 (OCC Bulletin 2026-13). The revised guidance narrows the definition of a model and states that generative and agentic AI models are outside its scope, and the agencies have said a request for information on AI will follow. Conventional AI models, including credit and fraud models, remain in scope. For generative and agentic systems, the absence of specific guidance does not mean the absence of scrutiny. Examiners still assess safety and soundness, third-party risk and operational risk, and institutions are expected to govern these systems under their own risk management. An institution that cannot reconstruct an agent's consequential action will have to defend that gap under general supervisory expectations, without a specific rule to point to.
 
-The governance architecture has four layers.
+**The plaintiff's attorney.** An adverse decision made with AI, such as a credit denial, a rejected claim or a frozen account, is increasingly litigated. Discovery will seek the complete record of that decision. If it does not exist, or cannot be produced complete and unaltered, the court may instruct the jury to infer that the missing evidence would have hurt the institution. In a class action that inference can be decisive. The plaintiff does not need to prove the AI was wrong, only that the institution cannot show it was right. Nothing in the regulatory retreat changes this.
 
-**The decision record layer.** Every inference produces a decision record — a structured artifact that captures all four replay components: input state, model identity, inference parameters, and raw output. This record is written to an immutable, append-only store at the moment of inference, before any downstream processing. Integrity is protected by a hash-based mechanism applied at write time — the hash of the complete record is stored alongside it, enabling detection of any subsequent alteration. It is not derived from logs. It is not reconstructed after the fact. It is a first-class output of every inference, produced by the inference infrastructure, not by the application layer.
+**The board.** After a significant AI-related loss, the board will investigate. Without the decision record it cannot establish what went wrong, who is accountable or what to fix, and the technology leader who did not maintain the record is accountable for that failure.
 
-**The model registry.** Every model version deployed to production is registered in a model registry at the moment of deployment, with its full provenance — the base model, the fine-tuning data, the training configuration, the evaluation results, and the deployment authorization. The model registry is the source of truth for model identity. Every decision record references the model registry entry for the model that produced it. Model updates require a new registry entry and a new deployment authorization — they cannot silently replace an existing model in production.
-
-**The context capture layer.** For retrieval-augmented systems, the complete context window constructed at inference time — including the retrieved documents, the retrieval query, the retrieval configuration, and the real-time signals incorporated — is captured as part of the decision record. The context capture layer must operate at the retrieval layer, not the application layer, to ensure completeness. Documents retrieved from the context store are identified by version — the specific version of each document that was retrieved at inference time, even if that document has been updated since.
-
-**The replay verification layer.** The replay capability is not useful if it has never been tested. The governance architecture must include periodic replay verification — the process of selecting a sample of historical decision records and confirming that they contain sufficient information to reconstruct the decision to the required standard. A successful replay verification has a defined acceptance criterion: a reviewer with no prior knowledge of the decision must be able to reconstruct the complete input state, identify the exact model version, confirm the inference parameters, and reproduce the output chain using only the preserved decision record and the model registry. If any component cannot be reconstructed from the preserved artifacts alone, the verification fails. Replay verification runs on a defined cadence — monthly at minimum for high-consequence systems — produces a compliance artifact, and feeds into the model risk management reporting structure.
+**The acquirer.** Diligence in regulated financial services and manufacturing now routinely reviews AI systems, including the decision record architecture, replay capability and samples of historical records. Every decision made without a complete record is an unquantifiable liability to an acquirer, and unquantifiable liabilities become price reductions or conditions at the institution's most important transaction.
 
 ---
 
-## The Organizational Model
+## Most Institutions Are Not Ready, for Four Reasons
 
-The governance architecture described above requires a working relationship between the governance function and the engineering function that most regulated institutions have not built.
+**Logging is not replay.** Production logs typically capture the final output, a user identifier, a timestamp and perhaps a request ID. They rarely capture the complete input, the exact model, the parameters or the raw output.
 
-The decision record is owned by the governance function. It defines the retention period, the access control model, the integrity protection requirements, and the production standard for regulatory examination. The engineering function builds the infrastructure that produces the record to the governance function's specification. Neither function can discharge this responsibility alone — governance without engineering produces a standard nobody can implement, engineering without governance produces a log that does not satisfy the standard.
+**Model versioning is not practiced.** Providers update models without changing their names, fine-tuned models are retrained on development timelines, and routing layers send requests to whichever model is available. Without an explicit record of which model answered each request, the model identity of any historical decision cannot be established.
 
-The model registry is owned jointly. The governance function defines what must be registered and what constitutes a deployment authorization. The engineering function operates the registry and enforces the requirement that no model reaches production without a registry entry. Disputes about what constitutes a material model change requiring a new registry entry — a fine-tuning run, a prompt change, a retrieval configuration update — are escalated to the Chief Risk Officer for resolution. Engineering judgment alone is not sufficient for this determination in a regulated environment.
+**The context window is ephemeral.** Retrieval-augmented systems build context at inference time from stores that change constantly. Unless the retrieved material is captured at the moment of inference, the input state cannot be reconstructed later.
 
-The replay drill is owned by the governance function and conducted with engineering support. The governance function selects the sample, conducts the reconstruction attempt, and documents the result. Engineering provides access to the preserved artifacts and assists with technical reconstruction questions. The governance function owns the finding if the verification fails — which means the governance function has an organizational incentive to ensure the architecture is correct before the drill, not after.
-
----
-
-## The Regulatory Landscape
-
-The replay imperative is not ahead of the regulatory curve. In several respects, it is behind it.
-
-SR 11-7, the Federal Reserve and OCC guidance on model risk management, has required complete model documentation and decision record retention for quantitative models in banking since 2011. The extension of this framework to AI systems — explicitly addressed in OCC guidance on AI and machine learning — means that AI systems making consequential decisions in regulated banking are already subject to model risk management expectations that include decision record retention.
-
-The EU AI Act, which applies to high-risk AI systems including those used in credit decisioning, employment, and critical infrastructure, requires logging of system operation sufficient to enable post-hoc monitoring and investigation of incidents. The direction is unambiguous: high-risk AI systems in the EU must maintain records sufficient for regulatory examination.
-
-The CFPB's guidance on automated decisioning in consumer credit requires that adverse action notices provide specific reasons for adverse decisions made by automated systems. Providing specific reasons requires having a record of what the system considered. The adverse action notice requirement is, in effect, a limited replay requirement for consumer credit AI systems — and it is enforceable today.
-
-The direction of regulatory travel is consistent across jurisdictions: AI systems making consequential decisions in regulated industries must maintain records sufficient for reconstruction. The organizations building replay capability now are building to a standard that regulation is moving toward. The organizations that are not are building a liability that will become more expensive to remediate with every passing quarter.
+**Agents act under borrowed identities.** Most enterprise agents run on a developer's credentials, a shared service token or a long-lived pilot key. Their actions are logged under that identity, and the question of who authorized them has no reliable answer.
 
 ---
 
-## Implementation: Where to Start
+## The Architecture Has Five Layers
 
-The full replay architecture is not built overnight. The sequencing matters — and for organizations with constrained governance capacity, the triage framework matters equally.
+Replay is an architectural decision made before deployment. Retrofitting it into a production system costs far more than building it in. The architecture has five layers.
 
-**Triage by consequence, not by system count.** Not every AI system requires the same replay standard immediately. Any AI system whose output could be the subject of a regulatory examination, a litigation discovery request, a board investigation, or an acquirer's due diligence review requires full replay architecture. Systems whose output is purely advisory and not connected to a consequential external decision can operate with enhanced logging as a sequencing decision — not a permanent carve-out. The distinction between advisory and consequential is narrower than it appears: a system that seems advisory today becomes the system that informs a consequential decision tomorrow. Treat the lighter standard as a temporary starting point with a defined timeline for full compliance.
+**The decision record layer.** Every inference, or every agent trajectory, produces a structured record holding all the components above. It is written to an append-only store at the time of the decision, before downstream processing, with a hash of the full record stored alongside it so that later alteration is detectable. The inference infrastructure produces it as a first-class output, not the application layer and not a log pipeline.
 
-**Start with the model registry.** The model registry is the lowest-cost, highest-impact governance control available. Every organization deploying AI can implement a model registry today, before the next model update, at modest engineering cost — typically two to four weeks of focused engineering effort for a basic implementation. Implement the registry first, register every model currently in production retroactively with best-available provenance, and require a registry entry for every future deployment. This single action closes the most universal replay gap in enterprise AI.
+**The model registry.** Every model version deployed to production is registered at deployment with its full provenance: base model, fine-tuning data, training configuration, evaluation results and deployment authorization. Every decision record references the registry entry for the model that answered. No model reaches production without an entry.
 
-**Build the decision record layer for highest-consequence systems.** For the systems identified in the triage as requiring full replay architecture, the decision record layer is the next investment. The engineering cost is typically four to eight weeks of focused engineering effort per system. At current storage pricing, retaining complete decision records for a high-volume AI system costs in the range of tens of thousands of dollars per year per system. Frame it to the board as insurance with a known premium against a liability with an unknown but potentially existential cost.
+**The context capture layer.** For retrieval-augmented systems, the retrieval query, configuration and every retrieved document version are captured with the decision record, at the retrieval layer, where completeness can be guaranteed.
 
-**Conduct a replay drill before the first examination.** Select ten historical decisions from the highest-consequence system, attempt full reconstruction using only the preserved artifacts, document what can and cannot be reconstructed, and treat the gaps as remediation items. The worst time to discover that the replay architecture is incomplete is during a regulatory examination. Find the gaps first.
+**The identity and authority layer.** Every agent acts under a platform-issued identity scoped to what it may do. Every consequential action is checked against a grant the platform can verify before it runs, and the agent, the authorizing human and the grant are written into the decision record. This layer is new in version 2.0.
+
+**The verification and durability layer.** A replay capability that is never exercised decays without anyone noticing. A sample of historical records is reconstructed on a fixed cadence, monthly at minimum for the most consequential systems, against a defined acceptance test: a reviewer with no prior knowledge of the decision must be able to reconstruct the input, identify the model, confirm the parameters and the authority, and follow the output chain using only the preserved record and the registry. If any component cannot be reconstructed, the drill fails, and the result feeds model risk reporting. The same layer runs restore drills on archived model artifacts and checks every cited regulation against current guidance.
 
 ---
 
-*Brian Pelow is an engineering leader specializing in platform engineering, agentic systems, and regulated industry transformation. This framework reflects his personal views developed through work in financial services and manufacturing. All referenced portfolio work is available at github.com/brianpelow.*
+## Six Properties Keep a Control Working After Launch
+
+Version 1.0 described what to build. It said little about what keeps a control working eighteen months after launch, which is where most governance programs actually fail. Building the tools in this portfolio exposed six properties that decide durability, and none of them appear on an architecture diagram.
+
+**False positives are tolerated deliberately.** A gating control that fires on noise teaches engineers to bypass it. A missed finding is a gap in coverage. A false positive erodes the control's authority, which is worse. Gating should be conservative, and opt-in where evidence is thin.
+
+**Scope comes before obligation.** A control that applies every requirement to every system will be ignored by teams it clearly does not apply to, and they will carry that conclusion into the next assessment. A governance function that can say "this does not apply to you" keeps the credibility it needs for the findings that do apply.
+
+**Urgency belongs to the obligation.** If every gap is immediate, nothing is. Sequencing that a team can execute without burning out in the first month is part of the control.
+
+**Failure is loud.** A fallback says it is a fallback, an empty source is named, and a degraded run reports itself. This portfolio's regulatory tracker published confident digests for seven months while its model was unavailable every night, its keyword filter matched ordinary words and one of its fallback sentences cited rescinded guidance. Every component reported success.
+
+**No single dependency is load-bearing.** Models, feeds and providers disappear without notice. Every free model named in this portfolio's code ended up with no provider serving it. Route across alternatives, record what answered and alert when the route fails.
+
+**Controls measure properties, not artifacts.** A check that a license file exists passed forty-four repositories that contained no license. A check that a digest was published says nothing about whether its content is current. For every control, ask what it would accept that it should reject.
+
+The field notes behind each property are in [FIELD-NOTES.md](./FIELD-NOTES.md), and each correction is documented as an architecture decision record in the relevant tool.
+
+---
+
+## Ownership Is Split Deliberately
+
+The governance function owns the decision record standard: retention, access control, integrity requirements and the production standard for examination. Engineering builds the infrastructure that meets it. Neither can do this alone. Governance without engineering produces a standard nobody can implement, and engineering without governance produces logs that do not meet it.
+
+The model registry is jointly owned. Governance defines what must be registered and what counts as deployment authorization. Engineering runs the registry and enforces that nothing reaches production without an entry. Disputes about what counts as a material change requiring a new entry, such as a fine-tuning run, a prompt change or a new route in the model router, go to the Chief Risk Officer.
+
+The identity and authority layer is owned by the platform team, with policy set by security and risk. Governance defines which actions are consequential and what grant each requires. Engineering issues identities and enforces grants.
+
+The replay drill is owned by governance and run with engineering support. Governance selects the sample, attempts the reconstruction and documents the result, and owns the finding if it fails, which gives governance a direct interest in the architecture being right before the drill.
+
+---
+
+## The Formal Rules Are Lighter and Later, and the Practical Demand Is Unchanged
+
+The regulatory direction has changed since May, and the case for replay has strengthened.
+
+**US banking supervision.** SR 26-2 / OCC Bulletin 2026-13 replaced SR 11-7 in April. It narrows the definition of a model, takes a principles-based and risk-based approach, and places generative and agentic AI models outside its scope pending a request for information. For those systems, the supervisory expectation is now that institutions govern them under their own risk management until guidance arrives. The institution's own standard is what will be examined.
+
+**Consumer credit.** The CFPB withdrew its circulars on adverse action for complex algorithms in May 2025. The requirement itself did not change: ECOA and Regulation B still require creditors to give specific principal reasons for an adverse action, which requires a record of what the system considered. That is a limited replay requirement, and it is enforceable today.
+
+**The European Union.** The Digital Omnibus on AI, in force since July 2026, moved high-risk obligations to December 2, 2027 for stand-alone systems, including credit decisioning, and to August 2, 2028 for systems embedded in regulated products. The obligations themselves, including automatic logging sufficient for post-market monitoring and incident investigation, remain.
+
+**US states.** Colorado replaced its 2024 AI Act with a narrower law on automated decision-making technology, effective January 1, 2027, and other states continue to revise their approaches.
+
+**The structure for an institution's own standard.** Where specific guidance is silent, the NIST AI Risk Management Framework and its generative AI profile (NIST AI 600-1) give the most widely used structure for governing these systems, and an institution that maps its decision record, registry and identity controls to them will have a defensible answer to the question of what standard it applied. Concentration risk belongs in that standard too: when a provider retires a model, every decision that model made still has to be defensible, so contracts should address version retention and exit, as [UNSOLVED.md](./UNSOLVED.md) describes.
+
+Read together, the formal requirements for agentic AI are lighter and later than they looked in May. The practical requirements are unchanged, because litigation, board oversight and acquisition diligence never depended on the guidance. Institutions will be asked to show what their systems did and who allowed it, under standards they set themselves. The ones with complete, verified records will have something to show, and they will be well placed to shape the guidance that follows the request for information.
+
+---
+
+## Five Steps Make Replay Real Before the First Examination
+
+**Triage by consequence.** Any system whose output could reach an examiner, a court, a board investigation or an acquirer needs the full architecture. Purely advisory systems can start with enhanced logging, on a defined timeline to full coverage. Systems that look advisory today often inform a consequential decision tomorrow.
+
+**Start with the model registry.** It is the cheapest high-impact control available: typically two to four weeks of focused engineering for a basic version. Register every production model now with the best available provenance, require an entry for every future deployment, and record the answering model on every routed request.
+
+**Give agents identities.** Before an agent takes a consequential action in production, it needs its own platform-issued identity, a named owner and a verified grant for that action. Retire shared tokens used by automation.
+
+**Build the decision record layer for the highest-consequence systems.** Typically four to eight weeks of engineering per system, with storage costs in the tens of thousands of dollars a year for a high-volume system. Present it to the board as insurance with a known premium against a liability with an unknown and potentially very large cost.
+
+**Run a replay drill before the first examination, and then on a schedule.** Select ten historical decisions from the most consequential system, attempt full reconstruction from the preserved record alone, and treat every gap as a remediation item. Repeat monthly. The worst time to discover that replay is incomplete is during an examination.
+
+---
+
+## Changes in Version 2.0
+
+- Added the second question, who allowed it to happen, and the requirement that consequential agent actions bind verifiable authority in the decision record.
+- Defined replay as reconstruction, not bit-identical reproduction, and named the agent trajectory as the unit of record.
+- Required the decision record to capture the model that actually answered when requests are routed.
+- Added the identity and authority layer, and expanded replay verification into a verification and durability layer.
+- Added the Control Durability section, drawn from the field notes and from failures found and fixed in this portfolio.
+- Rewrote the regulator's role and the regulatory section for SR 26-2 / OCC Bulletin 2026-13, the withdrawal of CFPB adverse action guidance, ECOA and Regulation B, the EU Digital Omnibus dates and Colorado's replacement law.
+- Removed the claim that SR 11-7 already required decision record retention for AI systems.
+- Named the NIST AI Risk Management Framework and NIST AI 600-1 as the reference structure for an institution's own standard, and added provider concentration risk with version retention and exit terms.
+
+---
+
+*Brian Pelow is an engineering leader specializing in platform engineering, agentic systems and regulated industry transformation. This framework reflects his personal views developed through work in financial services and manufacturing. It is not legal advice. All referenced portfolio work is available at github.com/brianpelow.*
