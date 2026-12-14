@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- UNSOLVED.md: a seventh open problem, authority provenance for agents, crediting
+  Allyn L. Shaw for framing the gap and contributing GOV007 to mcp-governance-gateway.
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed
