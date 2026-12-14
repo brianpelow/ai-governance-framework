@@ -1,6 +1,6 @@
 # Unsolved: The Open Problems in AI Replay
 
-**Brian Pelow &middot; July 2026**
+**Brian Pelow &middot; July 2026 &middot; updated December 2026**
 
 *A companion to [AI-GOVERNANCE.md](./AI-GOVERNANCE.md). That document argues that every AI decision in a regulated context must be reconstructable. This document is about the parts of that argument I cannot yet fully deliver on, and what would have to be true to close each gap.*
 
@@ -12,7 +12,7 @@ The framework makes a strong claim: an institution that deploys AI without repla
 
 But there is a difference between a control that is hard to build and a control that nobody knows how to build. Conflating the two is how governance frameworks lose the engineers who have to implement them. If I tell a team that complete replay is achievable and they discover in month three that one of the requirements is an open research problem, I have spent credibility I will need later.
 
-So: six problems. Some are engineering difficulty. At least two are genuinely unsolved, and one of them I think is structural rather than temporary.
+So: seven problems. Some are engineering difficulty. At least two are genuinely unsolved, and one of them I think is structural rather than temporary.
 
 ---
 
@@ -96,9 +96,21 @@ There is a genuine tension between retention obligations and erasure rights. A c
 
 **Current state.** Encrypt at rest with independent key management, apply strict access controls with full audit, minimize what is captured to what replay actually requires, and get counsel to opine on the retention-versus-erasure conflict for your specific jurisdictions before you build rather than after.
 
-**Why I call this structural.** The other five problems are engineering difficulties that better tooling will erode. This one is a conflict between two legitimate regulatory objectives, and better tooling does not resolve a conflict between objectives. It can only make the tradeoff more explicit.
+**Why I call this structural.** The other problems are engineering difficulties that better tooling will erode. This one is a conflict between two legitimate regulatory objectives, and better tooling does not resolve a conflict between objectives. It can only make the tradeoff more explicit.
 
 I do not have a clean answer. I am fairly confident nobody does, and I am suspicious of anyone who claims otherwise.
+
+---
+
+## Seven: authority provenance for agents
+
+**The problem.** Everything above asks whether a decision can be reconstructed. None of it asks who authorized the system to act. An agent that deploys, rolls back or changes configuration does so on someone's behalf, and the record has to show who that person was, what they delegated, and whether the delegation was still in force when the agent acted. A record can capture every input and every output and still be silent on authority.
+
+**Current state.** Allyn L. Shaw named this gap in his note [Authority Provenance](https://allynshaw.com/notes/authority-provenance) and contributed the first control for it. GOV007 in [mcp-governance-gateway](https://github.com/brianpelow/mcp-governance-gateway) blocks any write that does not run under a live grant from a named human, issued to the requesting actor and covering that action type. The system of record holds the grant and the agent only names it. The grant's state is sealed into the decision record, so replay shows who delegated the action as well as what the agent did.
+
+**Why it is still open.** Two pieces remain. The actor is still an identity the agent asserts in its request, so the grant check is only as strong as that assertion until identity is verified at the server edge before any rule runs. Delegation chains are not modeled either. When a person delegates to one agent and that agent hands work to another, the second agent's authority should be a strict subset of the first, and nothing yet enforces it.
+
+**What would have to be true.** Agent identity would need to be established at authentication and carried in the credential, with the delegation chain recorded the way OAuth token exchange records an acting party. Work in the IETF OAuth working group on agent authorization is moving in this direction. None of it is standardized yet, and the replay question attached to it, proving that a grant was valid at the moment of the decision years later, has no settled answer.
 
 ---
 
@@ -110,7 +122,7 @@ The framework's recommendation stands: build the decision record layer first, re
 
 But build it knowing which parts are hard engineering and which parts are open questions. When an examiner asks about corpus reconstruction for a retrieval system, the credible answer is a precise account of what you preserve, what you cannot, and why &mdash; not a claim of completeness that collapses on the second question.
 
-**Governance credibility is built on precision about limits, not on confidence about coverage.** I would rather publish a document naming six problems I cannot fully solve than one implying I have solved them.
+**Governance credibility is built on precision about limits, not on confidence about coverage.** I would rather publish a document naming seven problems I cannot fully solve than one implying I have solved them.
 
 ---
 

@@ -20,7 +20,7 @@ thing you built still be there eighteen months later.
 
 ## The open problems
 
-[UNSOLVED.md](./UNSOLVED.md) &mdash; Six problems in AI replay I cannot fully
+[UNSOLVED.md](./UNSOLVED.md) &mdash; Seven problems in AI replay I cannot fully
 solve, and what would have to be true to close each one.
 
 Corpus versioning for retrieval. Model non-determinism. Hosted models you
