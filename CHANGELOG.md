@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Added
+- First architecture decision record: revisions are versioned.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed
