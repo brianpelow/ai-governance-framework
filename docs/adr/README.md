@@ -1,3 +1,5 @@
-# Architecture Decision Records
+# Architecture decision records
 
-Documents key decisions in the governance framework as it evolves.
+| Record | Decision |
+|--------|----------|
+| [0001](./0001-revisions-are-versioned.md) | Revisions are versioned |
